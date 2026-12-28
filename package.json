@@ -1,8 +1,8 @@
 {
-  "name": "wemora",
+  "name": "chatonet",
   "version": "1.0.0",
   "private": true,
-  "description": "Wemora static site for international conversation and digital learning.",
+  "description": "ChatoNet static site for international conversation and digital learning.",
   "scripts": {
     "build": "node scripts/static-build.mjs",
     "generate": "node scripts/build-lapohub.mjs",

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { createCanvas } from "@napi-rs/canvas";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://wemora.com";
+const SITE = "https://chatonet.com";
 const REG = "https://lipahub.com/register.php?ref=MartinKe";
 const WA = "https://wa.me/254119098794";
 const EMAIL = "helmarmartin98@gmail.com";
@@ -26,7 +26,7 @@ function shell({ title, description, pathname, body, noindex = false }) {
   const canonical = SITE + (pathname === "/" ? "/" : pathname);
   const websiteSchema = pathname === "/"
     ? `<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Wemora","alternateName":"Wemora International","url":"https://wemora.com/"}
+{"@context":"https://schema.org","@type":"WebSite","name":"ChatoNet","alternateName":"ChatoNet International","url":"https://chatonet.com/"}
 </script>
 `
     : "";
@@ -38,33 +38,33 @@ function shell({ title, description, pathname, body, noindex = false }) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow"}">
-<meta name="author" content="Wemora">
-<meta name="theme-color" content="#0f172a">
+<meta name="author" content="ChatoNet">
+<meta name="theme-color" content="#ede9fe">
 <script>
 (function () {
   try {
-    if (localStorage.getItem("wemora.theme") === "light") {
+    if (localStorage.getItem("chatonet.theme") !== "dark") {
       document.documentElement.setAttribute("data-theme", "light");
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", "#eef2ff");
+      if (meta) meta.setAttribute("content", "#ede9fe");
     }
   } catch (e) {}
 })();
 </script>
-<meta name="application-name" content="Wemora">
+<meta name="application-name" content="ChatoNet">
 <link rel="canonical" href="${canonical}">
-<meta property="og:site_name" content="Wemora">
+<meta property="og:site_name" content="ChatoNet">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE}/assets/og-wemora.png">
-<meta property="og:image:alt" content="Wemora — international communication and digital learning">
+<meta property="og:image" content="${SITE}/assets/og-chatonet.png">
+<meta property="og:image:alt" content="ChatoNet — international communication and digital learning">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE}/assets/og-wemora.png">
+<meta name="twitter:image" content="${SITE}/assets/og-chatonet.png">
 ${websiteSchema}
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -74,13 +74,13 @@ ${websiteSchema}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/wemora.css?v=54">
+<link rel="stylesheet" href="/assets/chatonet.css?v=58">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="brand" href="/"><img src="/assets/logo.svg?v=2" alt="" width="40" height="40"><span class="brand-text"><strong>Wemora</strong><em>Connect. Chat. Earn</em></span></a>
-  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light" title="Light">
+  <a class="brand" href="/"><img src="/assets/logo.svg?v=2" alt="" width="40" height="40"><span class="brand-text"><strong>ChatoNet</strong><em>Connect. Chat. Earn</em></span></a>
+  <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="true" aria-label="Switch to the existing colour" title="Existing colour">
     <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.2 3.2A8.6 8.6 0 1 0 20.8 15 7 7 0 0 1 15.2 3.2z" fill="currentColor"/></svg>
   </button>
@@ -89,7 +89,7 @@ ${websiteSchema}
   <nav class="nav" id="site-nav" data-nav>
     <p class="menu-label">Activities</p>
     ${activities.map(([title, , href]) => `<a href="${href}"${current(pathname, href)}>${esc(title)}</a>`).join("")}
-    <a class="btn btn-gold menu-join" href="${REG}" target="_blank" rel="noopener noreferrer">Join Wemora</a>
+    <a class="btn btn-gold menu-join" href="${REG}" target="_blank" rel="noopener noreferrer">Join ChatoNet</a>
     <a class="btn btn-wa menu-contact" href="${WA}" target="_blank" rel="noopener noreferrer">Contact Us</a>
   </nav>
 </header>
@@ -105,10 +105,10 @@ ${websiteSchema}
       </div>
     </div>
   </div>
-  <div class="wrap fine" style="margin-top:18px">Copyright © 2026 Wemora. Designed with ❤️ by WEMORA. All rights reserved.</div>
+  <div class="wrap fine" style="margin-top:18px">Copyright © 2026 ChatoNet. Designed with ❤️ by ChatoNet. All rights reserved.</div>
 </footer>
-<script src="/assets/wemora.js?v=22" defer></script>
-<script src="/pwa-install.js?v=6" defer></script>
+<script src="/assets/chatonet.js?v=26" defer></script>
+<script src="/pwa-install.js?v=7" defer></script>
 </body>
 </html>`;
 }
@@ -165,7 +165,7 @@ const articles = [
       "A good conversation usually starts smaller than people expect. Say who you are, mention one ordinary detail from your day, and leave room for the other person to answer. A greeting that assumes friendship too quickly can feel confusing, especially when you do not share a language or a city.",
       "Ask questions that a stranger can answer comfortably: food, weather, study, music, or a festival. Avoid questions about money, home address, identification documents, or romantic plans. If someone asks you for a payment, a code, or a private photo, stop and use the account tools on the registration platform rather than continuing in the chat.",
       "Language mistakes are part of exchange. Repeat a word you did not catch, or type it slowly. Short sentences travel better than long speeches. If you are practicing Swahili, Luganda, or another language, agree on that before the chat so both people know it is practice.",
-      "End clearly. Thank the person, say you are leaving, and do not promise a meeting or a payment you cannot keep. Wemora does not match people inside this website. Conversation access, if it is available to you, opens from your registered account."
+      "End clearly. Thank the person, say you are leaving, and do not promise a meeting or a payment you cannot keep. ChatoNet does not match people inside this website. Conversation access, if it is available to you, opens from your registered account."
     ]
   },
   {
@@ -177,7 +177,7 @@ const articles = [
       "Fifteen quiet minutes can be enough. Spend three minutes reading yesterday’s phrases aloud. Spend five minutes writing four new sentences about your real day. Spend the last minutes saying them without looking.",
       "Use phrases you can check. For Swahili, “Jina langu ni…” means “My name is…” and “Asante” means “Thank you.” For Luganda, “Oli otya?” means “How are you?” and “Webale” means “Thank you.” Stop when you are unsure rather than inventing a sentence.",
       "Keep a small notebook with three columns: the phrase, the meaning, and a sentence of your own. Review only the phrases you missed. This is more useful than collecting a long list you never say.",
-      "A teacher connection is not live on Wemora yet. Until it is, use these public lesson notes and, if you want conversation practice, open a chat account through the official registration page."
+      "A teacher connection is not live on ChatoNet yet. Until it is, use these public lesson notes and, if you want conversation practice, open a chat account through the official registration page."
     ]
   },
   {
@@ -188,7 +188,7 @@ const articles = [
     paragraphs: [
       "Choose one lesson and finish it before opening another tab. Write a single sentence at the end: what you can now do that you could not do at the start. That sentence is your progress note.",
       "Creative work needs a limit. A sketch, a short recording, or a five-line explanation is complete when it communicates one idea. Longer is not automatically better.",
-      "Turn off alerts for the length of the lesson. If you stop, mark the lesson incomplete. Wemora course checkboxes are stored in this browser so you can return, and they are not a certificate.",
+      "Turn off alerts for the length of the lesson. If you stop, mark the lesson incomplete. ChatoNet course checkboxes are stored in this browser so you can return, and they are not a certificate.",
       "Share work only when you are comfortable. Do not post another person’s chat, photo, or voice note. Creative exchange still needs permission."
     ]
   },
@@ -196,10 +196,10 @@ const articles = [
     slug: "reading-with-focus",
     title: "Reading an online article with focus",
     category: "Online education",
-    description: "How to use the Wemora reading view and keep a honest progress mark.",
+    description: "How to use the ChatoNet reading view and keep a honest progress mark.",
     paragraphs: [
       "Read the title and the first paragraph before you decide the article is for you. If it is not, leave it. Attention is a limited tool.",
-      "The progress bar on a Wemora article follows how far the text has moved through the screen. It is saved in this browser. It does not mean a teacher reviewed your reading, and it does not pay a reward.",
+      "The progress bar on a ChatoNet article follows how far the text has moved through the screen. It is saved in this browser. It does not mean a teacher reviewed your reading, and it does not pay a reward.",
       "When you finish, write one question the article did not answer. That question is a better memory aid than highlighting every line.",
       "Come back a day later and try to explain the article without opening it. What you can still say is what you actually learned."
     ]
@@ -263,13 +263,13 @@ const pages = [];
 
 pages.push({
   pathname: "/",
-  title: "Wemora – International Chat, Language Exchange & Digital Learning.",
-  description: "Wemora is the official website for international chat, language exchange, digital learning, and earning opportunities. Connect with people in other countries and get started.",
+  title: "ChatoNet – International Chat, Language Exchange & Digital Learning.",
+  description: "ChatoNet is the official website for international chat, language exchange, digital learning, and earning opportunities. Connect with people in other countries and get started.",
   body: `<section class="hero-band"><div class="wrap hero">
     <div class="hero-copy">
-      <h1><span class="hero-welcome">Welcome to Wemora</span><span class="hero-type" data-hero-type><span class="sr-only">Connect. Chat. Discover opportunities.</span><span class="hero-type-sizer" aria-hidden="true">Connect. Chat. <em>Discover opportunities.</em></span><span class="hero-type-live" aria-hidden="true"></span></span></h1>
+      <h1><span class="hero-welcome">Welcome to ChatoNet</span><span class="hero-type" data-hero-type><span class="sr-only">Connect. Chat. Discover opportunities.</span><span class="hero-type-sizer" aria-hidden="true">Connect. Chat. <em>Discover opportunities.</em></span><span class="hero-type-live" aria-hidden="true"></span></span></h1>
       <script>(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("type-ready");}catch(e){}})();</script>
-      <p class="lede">Wemora is a home of digital activities and earning opportunities. Choose your country, send two free messages, then create an account.</p>
+      <p class="lede">ChatoNet is a home of digital activities and earning opportunities. Choose your country, send two free messages, then create an account.</p>
       <div class="hero-actions">
         <a class="btn btn-gold btn-pop start-chat-pop" href="${REG}" target="_blank" rel="noopener noreferrer">Book Chat</a>
         <a class="btn btn-live" href="/chat/">How chat works</a>
@@ -311,7 +311,7 @@ pages.push({
   <section class="wrap section">
     <h2>Start with three steps</h2>
     <div class="grid-3 steps" style="margin-top:16px">
-      <article class="card step"><h3>Register</h3><p class="muted">Create your Wemora account and activate it to open chat and your welcome bonus.</p><p style="margin-top:14px"><a class="btn btn-gold btn-pop" href="${REG}" target="_blank" rel="noopener noreferrer">Sign up</a></p></article>
+      <article class="card step"><h3>Register</h3><p class="muted">Create your ChatoNet account and activate it to open chat and your welcome bonus.</p><p style="margin-top:14px"><a class="btn btn-gold btn-pop" href="${REG}" target="_blank" rel="noopener noreferrer">Sign up</a></p></article>
       <article class="card step"><h3>Open chat</h3><p class="muted">Start a conversation from your account. Say hello, pick a topic, and practice a language together.</p></article>
       <article class="card step"><h3>Withdraw at your own pleasure</h3><p class="muted">Withdraw your earnings at your own pleasure and receive them on your mobile money, bank, or crypto.</p></article>
     </div>
@@ -359,8 +359,8 @@ pages.push({
 
 pages.push({
   pathname: "/chat/",
-  title: "Chat with foreigners — Wemora",
-  description: "Start international conversation on Wemora through the official registration account. This page does not simulate a live chat.",
+  title: "Chat with foreigners — ChatoNet",
+  description: "Start international conversation on ChatoNet through the official registration account. This page does not simulate a live chat.",
   body: `${pageHero("Chat", "Chat with foreigners", "Choose your country, then send 2 free messages. An account is only needed after those messages.").replace(startLink(), `<a class="btn btn-gold start-btn start-chat-pop" href="${REG}" target="_blank" rel="noopener noreferrer">Start Chat</a>`)}
   <section class="wrap section grid-2">
     <article class="panel">
@@ -378,7 +378,7 @@ pages.push({
     </article>
   </section>
   <section class="wrap section">
-    <div class="notice warn"><strong>Safety.</strong> Do not share passwords, wallet details, or identification documents. Wemora will not ask you to continue a chat on a private phone number. This page is not a messaging app.</div>
+    <div class="notice warn"><strong>Safety.</strong> Do not share passwords, wallet details, or identification documents. ChatoNet will not ask you to continue a chat on a private phone number. This page is not a messaging app.</div>
     <div class="grid-3" style="margin-top:14px">
       <article class="card"><h3>Be clear</h3><p class="muted">Short sentences are easier across languages.</p></article>
       <article class="card"><h3>Be patient</h3><p class="muted">People reply at different hours.</p></article>
@@ -389,8 +389,8 @@ pages.push({
 
 pages.push({
   pathname: "/chat/country/",
-  title: "Choose your country — Wemora",
-  description: "Choose your country before entering the free Wemora chat.",
+  title: "Choose your country — ChatoNet",
+  description: "Choose your country before entering the free ChatoNet chat.",
   body: `<section class="wrap flow-page">
     <article class="lgc-card country-screen" data-country-page>
       <header class="lgc-head">
@@ -409,8 +409,8 @@ pages.push({
 
 pages.push({
   pathname: "/chat/free/",
-  title: "Free chat — Wemora",
-  description: "Send your free messages in the Wemora global chat.",
+  title: "Free chat — ChatoNet",
+  description: "Send your free messages in the ChatoNet global chat.",
   body: `<section class="wrap flow-page inbox-page" data-free-chat>
     <article class="inbox lgc-compose" data-free-compose>
       <header class="inbox-bar">
@@ -434,8 +434,8 @@ pages.push({
 
 pages.push({
   pathname: "/activities/",
-  title: "Activities — Wemora",
-  description: "Browse Wemora activities for chat with foreigners, spin and win, and trivia challenges.",
+  title: "Activities — ChatoNet",
+  description: "Browse ChatoNet activities for chat with foreigners, spin and win, and trivia challenges.",
   body: `${pageHero("Activities", "Choose an activity", "Chat is listed first. Each activity is open and ready to use.")}
   <section class="wrap section"><div class="card-grid">${activityCards(false)}</div>${activeCountries()}</section>`
 });
@@ -494,8 +494,8 @@ function wheelMarkup() {
 
 pages.push({
   pathname: "/spin/",
-  title: "Spin and win — Wemora",
-  description: "Spin the Wemora wheel and collect an activity reward.",
+  title: "Spin and win — ChatoNet",
+  description: "Spin the ChatoNet wheel and collect an activity reward.",
   body: `${pageHero("Active", "Spin and win", "Give the wheel a spin. Your result is saved with your other activity rewards on this device.")}
   <section class="wrap section wheel-layout">
     <div>
@@ -527,8 +527,8 @@ pages.push({
 
 pages.push({
   pathname: "/trivia/",
-  title: "Trivia challenges — Wemora",
-  description: "Answer Wemora multiple-choice questions, see your score, and review practice categories. Rewards are not paid.",
+  title: "Trivia challenges — ChatoNet",
+  description: "Answer ChatoNet multiple-choice questions, see your score, and review practice categories. Rewards are not paid.",
   body: `${pageHero("Trivia", "Practice questions", "Choose a category, answer every question, and check your score. This quiz does not pay a reward.")}
   <section class="wrap section">
     <div class="notice">Reward information: payouts for trivia are not configured. A score is stored only in this browser.</div>
@@ -567,7 +567,7 @@ pages.push({
         <label class="choice"><input type="radio" name="l3" value="b"> Kwaheri</label>
         <label class="choice"><input type="radio" name="l3" value="c"> Jina langu ni</label>
       </fieldset>
-      <fieldset class="q" data-group="Digital learning" data-correct="b" hidden><legend>A useful study block on Wemora is closest to which habit?</legend>
+      <fieldset class="q" data-group="Digital learning" data-correct="b" hidden><legend>A useful study block on ChatoNet is closest to which habit?</legend>
         <label class="choice"><input type="radio" name="d1" value="a"> Opening every course at once</label>
         <label class="choice"><input type="radio" name="d1" value="b"> Finishing one short lesson</label>
         <label class="choice"><input type="radio" name="d1" value="c"> Sharing private chats publicly</label>
@@ -586,8 +586,8 @@ pages.push({
 
 pages.push({
   pathname: "/bonus/",
-  title: "Welcome bonus — Wemora",
-  description: "The Wemora welcome bonus is a promotion added to your active account wallet and credited immediately after activation.",
+  title: "Welcome bonus — ChatoNet",
+  description: "The ChatoNet welcome bonus is a promotion added to your active account wallet and credited immediately after activation.",
   body: `${pageHero("Promotion", "Welcome bonus", "This promotion is KSH 300 for Kenya and USD 3 for other regions. Each country with its own currency. It is added to your active account wallet and credited for active users immediately after activation.")}
   <section class="wrap section grid-2">
     <article class="panel"><p class="kicker">Your promotion</p><h2 data-bonus-place>Other regions</h2><p class="stat" data-bonus-amount>USD 3</p><p data-bonus-status class="muted"></p>
@@ -601,7 +601,7 @@ pages.push({
     <article class="panel">
       <h2>Eligibility</h2>
       <ul class="list">
-        <li>Register through the official Wemora link and activate your account.</li>
+        <li>Register through the official ChatoNet link and activate your account.</li>
         <li>One promotion per person.</li>
         <li>Kenya: KSH 300. Other regions: USD 3. Each country with its own currency.</li>
         <li>The promotion is added to your active account wallet.</li>
@@ -621,8 +621,8 @@ pages.push({
 pages.push({
   pathname: "/dashboard/",
   noindex: true,
-  title: "Dashboard — Wemora",
-  description: "Your Wemora device dashboard for profile, learning progress, bonus status, and account notices.",
+  title: "Dashboard — ChatoNet",
+  description: "Your ChatoNet device dashboard for profile, learning progress, bonus status, and account notices.",
   body: `${pageHero("Dashboard", "Your space", "Profile preferences and learning progress on this device sit beside your welcome bonus promotion.")}
   <section class="wrap section dash" data-dashboard>
     <aside class="panel">
@@ -656,32 +656,32 @@ pages.push({
 pages.push({
   pathname: "/login/",
   noindex: true,
-  title: "Account access — Wemora",
-  description: "Wemora accounts are created on the official registration page. This site does not host a separate password login.",
-  body: `${pageHero("Account", "Registration and sign-in", "Wemora does not keep a local password database. New members use the official registration link. If you already have an account, use the sign-in option on that same registration site.")}
+  title: "Account access — ChatoNet",
+  description: "ChatoNet accounts are created on the official registration page. This site does not host a separate password login.",
+  body: `${pageHero("Account", "Registration and sign-in", "ChatoNet does not keep a local password database. New members use the official registration link. If you already have an account, use the sign-in option on that same registration site.")}
   <section class="wrap section panel">
-    <p class="lede">The official destination is the Wemora referral registration URL. Please do not replace it with another link.</p>
+    <p class="lede">The official destination is the ChatoNet referral registration URL. Please do not replace it with another link.</p>
     <p style="margin-top:14px"><a class="btn btn-gold" href="${REG}" target="_blank" rel="noopener noreferrer">Continue to registration</a></p>
   </section>`
 });
 
 pages.push({
   pathname: "/referrals/",
-  title: "Referral link — Wemora",
-  description: "Use the official Wemora registration and referral URL. Do not replace it with a different address.",
-  body: `${pageHero("Referrals", "Official registration link", "Share this URL when the platform asks for the Wemora referral destination. Referral counts are not stored on this website.")}
+  title: "Referral link — ChatoNet",
+  description: "Use the official ChatoNet registration and referral URL. Do not replace it with a different address.",
+  body: `${pageHero("Referrals", "Official registration link", "Share this URL when the platform asks for the ChatoNet referral destination. Referral counts are not stored on this website.")}
   <section class="wrap section panel">
     <label>Registration URL<input id="ref-url" readonly value="${REG}"></label>
     <p style="margin-top:12px"><button class="btn" type="button" data-copy="#ref-url">Copy link</button> <a class="btn btn-gold" href="${REG}" target="_blank" rel="noopener noreferrer">Open registration</a></p>
-    <p class="fine" style="margin-top:12px">If the registration platform tracks referrals, it does so after this link is used. Wemora does not invent referral totals.</p>
+    <p class="fine" style="margin-top:12px">If the registration platform tracks referrals, it does so after this link is used. ChatoNet does not invent referral totals.</p>
   </section>`
 });
 
 pages.push({
   pathname: "/about/",
-  title: "About Wemora",
-  description: "Wemora is a digital platform for international communication, language exchange, digital learning, and interactive activities.",
-  body: `${pageHero("About", "About Wemora", "Wemora brings conversation, language exchange, and online education into one place, with a design and structure of its own.")}
+  title: "About ChatoNet",
+  description: "ChatoNet is a digital platform for international communication, language exchange, digital learning, and interactive activities.",
+  body: `${pageHero("About", "About ChatoNet", "ChatoNet brings conversation, language exchange, and online education into one place, with a design and structure of its own.")}
   <section class="wrap section prose">
     <p>The most visible activity is chat with people in other countries. That chat remains on the registered account system. Spin and win and trivia challenges also live on this website.</p>
     <p>Every activity on the homepage is open. Chat still opens through your registered account. Spins and trivia scores stay with this browser.</p>
@@ -691,9 +691,9 @@ pages.push({
 
 pages.push({
   pathname: "/contact/",
-  title: "Contact Wemora",
-  description: "Contact Wemora on WhatsApp at +254 119 098 794 or by email at helmarmartin98@gmail.com.",
-  body: `${pageHero("Support", "Contact", "Message Wemora on WhatsApp or write to the support email. The WhatsApp number is +254 119 098 794.")}
+  title: "Contact ChatoNet",
+  description: "Contact ChatoNet on WhatsApp at +254 119 098 794 or by email at helmarmartin98@gmail.com.",
+  body: `${pageHero("Support", "Contact", "Message ChatoNet on WhatsApp or write to the support email. The WhatsApp number is +254 119 098 794.")}
   <section class="wrap section grid-3">
     <article class="panel"><h3>Contact Us</h3><p class="muted">Opens WhatsApp at +254 119 098 794.</p><p style="margin-top:10px"><a class="btn" href="${WA}" target="_blank" rel="noopener noreferrer">Contact Us</a></p></article>
     <article class="panel"><h3>WhatsApp</h3><p class="muted">The same number, ready for a direct chat.</p><p style="margin-top:10px"><a class="btn" href="${WA}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p></article>
@@ -703,11 +703,11 @@ pages.push({
 
 pages.push({
   pathname: "/terms/",
-  title: "Terms — Wemora",
-  description: "Terms for using the Wemora website, including promotions, learning tools, and activities that are not yet available.",
+  title: "Terms — ChatoNet",
+  description: "Terms for using the ChatoNet website, including promotions, learning tools, and activities that are not yet available.",
   body: `${pageHero("Terms", "Terms and conditions", "Last updated 2 November 2026.")}
   <section class="wrap section prose">
-    <p>Wemora provides a website for international communication, language exchange, digital learning, and interactive activities. Chat accounts are created at the official registration URL. This website is not a second chat server.</p>
+    <p>ChatoNet provides a website for international communication, language exchange, digital learning, and interactive activities. Chat accounts are created at the official registration URL. This website is not a second chat server.</p>
     <p>You agree not to misuse the site or attempt to break into it. Activity rewards and trivia scores on this website stay in your browser. They are not cash withdrawals.</p>
     <p>The welcome bonus is a promotion of KSH 300 for Kenya and USD 3 for other regions. Each country with its own currency. It is added to your active account wallet and credited for active users immediately after activation.</p>
     <p>Spin results and trivia scores stored in your browser can be cleared by you or by the browser. They are not a credential.</p>
@@ -717,12 +717,12 @@ pages.push({
 
 pages.push({
   pathname: "/privacy/",
-  title: "Privacy — Wemora",
-  description: "How the Wemora website handles information stored in your browser and links to registration and support.",
+  title: "Privacy — ChatoNet",
+  description: "How the ChatoNet website handles information stored in your browser and links to registration and support.",
   body: `${pageHero("Privacy", "Privacy policy", "Last updated 2 November 2026.")}
   <section class="wrap section prose">
-    <p>This website can store a display name, a region choice for bonus display, and practice quiz scores in your browser. That information stays on your device. Wemora does not operate a member database from these pages.</p>
-    <p>Registration happens on a separate site. Their handling of your account is covered by that site after you leave Wemora. WhatsApp messages are handled on WhatsApp’s platform.</p>
+    <p>This website can store a display name, a region choice for bonus display, and practice quiz scores in your browser. That information stays on your device. ChatoNet does not operate a member database from these pages.</p>
+    <p>Registration happens on a separate site. Their handling of your account is covered by that site after you leave ChatoNet. WhatsApp messages are handled on WhatsApp’s platform.</p>
     <p>Email you send to ${EMAIL} is used to reply to your support request. Do not include passwords or payment card numbers.</p>
     <p>You can clear the local data by clearing this site’s storage in your browser.</p>
   </section>`
@@ -731,8 +731,8 @@ pages.push({
 pages.push({
   pathname: "/admin/",
   noindex: true,
-  title: "Activity status — Wemora",
-  description: "Read-only status of Wemora activities. This page cannot create users, balances, or rewards.",
+  title: "Activity status — ChatoNet",
+  description: "Read-only status of ChatoNet activities. This page cannot create users, balances, or rewards.",
   body: `${pageHero("Admin", "Activity status", "This is a read-only map of what the static site can and cannot do. It is not a control panel for payments.")}
   <section class="wrap section table-wrap">
     <table>
@@ -751,8 +751,8 @@ pages.push({
   pathname: "/404.html",
   file: "404.html",
   noindex: true,
-  title: "Page not found — Wemora",
-  description: "This Wemora page is not available.",
+  title: "Page not found — ChatoNet",
+  description: "This ChatoNet page is not available.",
   body: `${pageHero("404", "That page is not here", "Try the homepage, chat, or the activity list.")}
   <section class="wrap"><a class="btn" href="/">Back home</a></section>`
 });
@@ -793,18 +793,18 @@ function scene(ctx, w, h, a, b) {
 }
 
 async function buildImages() {
-  await writePng("assets/og-wemora.png", canvasOf(1200, 630, (ctx, w, h) => {
+  await writePng("assets/og-chatonet.png", canvasOf(1200, 630, (ctx, w, h) => {
     scene(ctx, w, h, "#0f172a", "#4338ca");
     ctx.fillStyle = "#f4efe4";
     ctx.fillRect(80, 150, 84, 12);
     ctx.fillStyle = "#fffdf8";
-    ctx.font = "680 92px sans-serif";
-    ctx.fillText("Wemora", 80, 280);
+    ctx.font = "680 78px sans-serif";
+    ctx.fillText("ChatoNet", 80, 280);
     ctx.font = "36px sans-serif";
     ctx.fillStyle = "#f4efe4";
     ctx.fillText("International conversation and digital learning", 80, 360);
     ctx.fillStyle = "#f0c9a0";
-    ctx.fillText("wemora.com", 80, 430);
+    ctx.fillText("chatonet.com", 80, 430);
   }));
 
   const icon = (size) => canvasOf(size, size, (ctx, w, h) => {

@@ -1,5 +1,5 @@
 (function () {
-  var key = "wemora-install-dismissed";
+  var key = "chatonet-install-dismissed";
   if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) return;
   try {
     if (localStorage.getItem(key) || localStorage.getItem("vumbela-install-dismissed") || localStorage.getItem("lapohub-install-dismissed")) return;
@@ -38,11 +38,11 @@
     bar.className = "pwa-pop";
     bar.hidden = true;
     bar.setAttribute("role", "region");
-    bar.setAttribute("aria-label", "Install Wemora");
+    bar.setAttribute("aria-label", "Install ChatoNet");
     bar.innerHTML =
       '<button type="button" class="pwa-pop-install">' +
         mark +
-        '<span class="pwa-pop-label">Install Wemora</span>' +
+        '<span class="pwa-pop-label">Install ChatoNet</span>' +
         '<span class="pwa-os-row" aria-hidden="true">' + apple + android + "</span>" +
       "</button>" +
       '<button type="button" class="pwa-pop-x" aria-label="Not now">×</button>';
@@ -87,7 +87,7 @@
     if (stopped || !phoneQuery.matches) return;
     if (!pop) pop = build();
     var label = pop.querySelector(".pwa-pop-label");
-    if (label) label.textContent = "Install Wemora";
+    if (label) label.textContent = "Install ChatoNet";
     pop.hidden = false;
     pop.classList.remove("is-out", "is-nudge");
     void pop.offsetWidth;

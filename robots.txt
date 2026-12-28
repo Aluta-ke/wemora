@@ -4,5 +4,5 @@ Disallow: /dashboard
 Disallow: /admin
 Disallow: /login
 
-Sitemap: https://wemora.com/sitemap.xml
-Host: wemora.com
+Sitemap: https://chatonet.com/sitemap.xml
+Host: chatonet.com

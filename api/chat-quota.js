@@ -1,8 +1,8 @@
 const crypto = require("crypto");
 
-const SECRET = "wemora-chat-quota-v1";
+const SECRET = "chatonet-chat-quota-v1";
 const LIMIT = 2;
-const COOKIE = "wemora_inbox";
+const COOKIE = "chatonet_inbox";
 
 function b64url(input) {
   return Buffer.from(input).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");

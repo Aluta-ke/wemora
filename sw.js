@@ -1,5 +1,5 @@
-const CACHE_NAME = "wemora-v1";
-const PRECACHE = ["/", "/assets/wemora.css", "/assets/wemora.js", "/assets/logo.svg", "/favicon-192.png"];
+const CACHE_NAME = "chatonet-v1";
+const PRECACHE = ["/", "/assets/chatonet.css", "/assets/chatonet.js", "/assets/logo.svg", "/favicon-192.png"];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(caches.open(CACHE_NAME).then(function (cache) { return cache.addAll(PRECACHE); }));

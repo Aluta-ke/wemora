@@ -16,7 +16,7 @@
     return !!(link.classList.contains("lgc-chat-btn") && !link.classList.contains("is-in-chat") && link.closest("[data-live-chat]"));
   }
 
-  var PARTNER_KEY = "wemora.chat.partner";
+  var PARTNER_KEY = "chatonet.chat.partner";
   var knownPhotos = {
     hannah: 1, michael: 1, rachel: 1, ethan: 1, oliver: 1, harry: 1, charlotte: 1,
     lena: 1, felix: 1, camille: 1, louis: 1, sanne: 1, daan: 1, freja: 1, henrik: 1,
@@ -192,12 +192,12 @@
     }
   }
   var KEYS = {
-    profile: "wemora.profile",
-    articles: "wemora.articles",
-    courses: "wemora.courses",
-    trivia: "wemora.trivia",
-    age: "wemora.age",
-    entries: "wemora.entries"
+    profile: "chatonet.profile",
+    articles: "chatonet.articles",
+    courses: "chatonet.courses",
+    trivia: "chatonet.trivia",
+    age: "chatonet.age",
+    entries: "chatonet.entries"
   };
 
   function markLively() {
@@ -302,9 +302,9 @@
     var light = theme === "light";
     if (light) document.documentElement.setAttribute("data-theme", "light");
     else document.documentElement.removeAttribute("data-theme");
-    try { localStorage.setItem("wemora.theme", light ? "light" : "dark"); } catch (e) {}
+    try { localStorage.setItem("chatonet.theme", light ? "light" : "dark"); } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", light ? "#eef2ff" : "#0f172a");
+    if (meta) meta.setAttribute("content", light ? "#ede9fe" : "#0f172a");
     var btn = document.querySelector("[data-theme-toggle]");
     if (!btn) return;
     btn.setAttribute("aria-pressed", light ? "true" : "false");
@@ -313,7 +313,9 @@
   }
 
   function initTheme() {
-    applyTheme(currentTheme());
+    var saved = "";
+    try { saved = localStorage.getItem("chatonet.theme") || ""; } catch (e) {}
+    applyTheme(saved === "dark" ? "dark" : "light");
     var btn = document.querySelector("[data-theme-toggle]");
     if (!btn) return;
     btn.addEventListener("click", function () {
@@ -608,7 +610,7 @@
     function spin(fromUser) {
       if (busy) return;
       var today = new Date().toISOString().slice(0, 10);
-      var spins = read("wemora.spins", { date: today, count: 0 });
+      var spins = read("chatonet.spins", { date: today, count: 0 });
       if (spins.date !== today) spins = { date: today, count: 0 };
       if (spins.count >= 5) {
         if (fromUser && result) result.textContent = "You have used today's five spins. Come back tomorrow.";
@@ -636,7 +638,7 @@
         var index = Math.floor((((360 - landed) % 360) / 60)) % segments.length;
         var reward = segments[index];
         spins.count += 1;
-        write("wemora.spins", spins);
+        write("chatonet.spins", spins);
         addEntry("Spin reward: " + reward);
         if (result) result.textContent = "You landed on " + reward + ". It is saved in your dashboard. " + spins.count + " of 5 spins used today.";
         if (stage) stage.classList.remove("is-spinning");
@@ -963,7 +965,7 @@
     ];
     var actions = [
       "just activated",
-      "just joined Wemora",
+      "just joined ChatoNet",
       "just withdrawn",
       "just created an account"
     ];
@@ -1111,7 +1113,7 @@
       bonus: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.4" y="7" width="11.2" height="6.4" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v6.4M2.4 9.2h11.2" stroke="currentColor" stroke-width="1.3"/><path d="M8 7C6.8 4.8 4.6 5 4.6 6.4S7 7 8 7s2.4-1.4 3.4-.6S9.2 4.8 8 7z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
     };
     var activities = [
-      { country: "RW", kind: "join", text: "Eric from Rwanda joins Wemora." },
+      { country: "RW", kind: "join", text: "Eric from Rwanda joins ChatoNet." },
       { country: "KE", kind: "register", text: "Amina from Kenya registers an account." },
       { country: "TZ", kind: "chat", text: "Neema from Tanzania opens a Swahili chat." },
       { country: "NG", kind: "chat", text: "Tunde from Nigeria says hello in English." },
@@ -1121,7 +1123,7 @@
       { country: "RW", kind: "chat", text: "Claudine from Rwanda shares a Kinyarwanda greeting." },
       { country: "FR", kind: "register", text: "Camille from France registers an account." },
       { country: "KE", kind: "bonus", text: "Amina from Kenya may qualify for KSH 300." },
-      { country: "NG", kind: "join", text: "Chioma from Nigeria joins Wemora." },
+      { country: "NG", kind: "join", text: "Chioma from Nigeria joins ChatoNet." },
       { country: "US", kind: "chat", text: "Hannah from the United States opens a chat." }
     ];
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1373,7 +1375,7 @@
   }
 
   function buildCountryPage(root) {
-    var SESSION_KEY = "wemora.chat.session";
+    var SESSION_KEY = "chatonet.chat.session";
     var localFlags = { US: 1, CA: 1, DE: 1, GB: 1, AU: 1, FR: 1, NL: 1, SE: 1, NO: 1, IT: 1, UG: 1, KE: 1, TZ: 1, RW: 1, BI: 1, SS: 1, SO: 1, CD: 1, ET: 1, ER: 1, DJ: 1, ZM: 1, BW: 1, NG: 1, GH: 1, CM: 1 };
     var list = root.querySelector("[data-country-list]");
     var search = root.querySelector("[data-country-search]");
@@ -1513,7 +1515,7 @@
   function initFreeChat() {
     var root = document.querySelector("[data-free-chat]");
     if (!root) return;
-    var SESSION_KEY = "wemora.chat.session";
+    var SESSION_KEY = "chatonet.chat.session";
     var session = null;
     try { session = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch (e) { session = null; }
     if (!session || !session.code || !session.name) {
@@ -1525,8 +1527,8 @@
 
   function buildFreeChat(root, session) {
     var FREE_LIMIT = 2;
-    var SESSION_KEY = "wemora.chat.session";
-    var MESSAGE_KEY = "wemora.chat.inbox";
+    var SESSION_KEY = "chatonet.chat.session";
+    var MESSAGE_KEY = "chatonet.chat.inbox";
     var QUOTA_URL = "/api/chat-quota/";
     var localFlags = { US: 1, CA: 1, DE: 1, GB: 1, AU: 1, FR: 1, NL: 1, SE: 1, NO: 1, IT: 1, UG: 1, KE: 1, TZ: 1, RW: 1, BI: 1, SS: 1, SO: 1, CD: 1, ET: 1, ER: 1, DJ: 1, ZM: 1, BW: 1, NG: 1, GH: 1, CM: 1 };
     var compose = root.querySelector("[data-free-compose]");
@@ -1555,7 +1557,7 @@
     var replyPhase = "";
     var greetingShown = readMessages().messages.length > 0;
     try {
-      if (sessionStorage.getItem("wemora.chat.greeted") === session.code) greetingShown = true;
+      if (sessionStorage.getItem("chatonet.chat.greeted") === session.code) greetingShown = true;
     } catch (e) {}
     var replyTimers = [];
     function clearReplyTimers() {
@@ -1581,7 +1583,7 @@
         holdReply = false;
         if (kind === "greeting") {
           greetingShown = true;
-          try { sessionStorage.setItem("wemora.chat.greeted", session.code); } catch (e) {}
+          try { sessionStorage.setItem("chatonet.chat.greeted", session.code); } catch (e) {}
         }
         paintOwn();
         releaseSend();
@@ -1992,8 +1994,8 @@
     var start = root.querySelector("[data-start-chat]");
     if (!start) return;
     var FREE_LIMIT = 2;
-    var SESSION_KEY = "wemora.chat.session";
-    var MESSAGE_KEY = "wemora.chat.messages";
+    var SESSION_KEY = "chatonet.chat.session";
+    var MESSAGE_KEY = "chatonet.chat.messages";
     var QUOTA_URL = "/api/chat-quota/";
     var localFlags = { US: 1, CA: 1, DE: 1, GB: 1, AU: 1, FR: 1, NL: 1, SE: 1, NO: 1, IT: 1, UG: 1, KE: 1, TZ: 1, RW: 1, BI: 1, SS: 1, SO: 1, CD: 1, ET: 1, ER: 1, DJ: 1, ZM: 1, BW: 1, NG: 1, GH: 1, CM: 1 };
     var sending = false;

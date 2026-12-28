@@ -1,13 +1,13 @@
 {
-  "name": "Wemora",
-  "short_name": "Wemora",
+  "name": "ChatoNet",
+  "short_name": "ChatoNet",
   "description": "International communication, language exchange, and digital learning.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#ede9fe",
+  "theme_color": "#ede9fe",
   "icons": [
     {
       "src": "/favicon-192.png",

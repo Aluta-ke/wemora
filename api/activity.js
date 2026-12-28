@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const TYPES = { joined: "joined Wemora", activated: "activated an account", withdrawn: "completed a withdrawal" };
+const TYPES = { joined: "joined ChatoNet", activated: "activated an account", withdrawn: "completed a withdrawal" };
 
 function cleanName(value) {
   var name = String(value || "").replace(/\s+/g, " ").trim();
