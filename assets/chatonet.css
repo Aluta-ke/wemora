@@ -209,7 +209,22 @@ h3 { font-size: 1.35rem; margin: 0 0 8px; }
   margin: 0 0 14px;
   letter-spacing: -0.03em;
 }
-.hero h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
+.hero h1 em {
+  display: inline;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.18em;
+  letter-spacing: -0.035em;
+  background: linear-gradient(90deg, #4ade80 0%, #86efac 74%, rgba(134, 239, 172, 0.62) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-em-fade 1.15s ease both;
+}
+@keyframes hero-em-fade {
+  from { opacity: 0; filter: blur(5px); transform: translateY(6px); }
+  to { opacity: 1; filter: none; transform: none; }
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1507,6 +1522,7 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--lin
   .live-dot, .btn-pop, .start-btn, .start-chat-pop, .start-chat-pop::before, .lgc-chat-btn, .btn-live, .earn-btn, .btn-wa, a.contact-btn, a.wa-live, .header-join, .menu-join, .pill-live, .is-active-pop, .card p.meta.is-active-pop, .wheel-rotor, .wheel-lights i, .lgc-row, .lgc-presence, .lgc-ticker-track, .lgc-ticker-live-dot, .lgc-soft, .lgc-dots i, .lgc-join, .card-photo-spin, .pwa-pop { animation: none; }
   html.type-ready .hero-type-sizer { visibility: visible; }
   .hero-type-live { display: none; }
+  .hero h1 em { animation: none; }
   .lgc-ticker-viewport { overflow-x: auto; overflow-y: hidden; }
 }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -1900,7 +1916,9 @@ input, select, textarea, input[type="search"], input[type="text"], input[type="u
     align-items: center;
     width: 100%;
     gap: 12px;
-    margin-top: 30px;
+    margin-top: auto;
+    padding-top: 28px;
+    padding-bottom: 6px;
   }
   .hero-actions .btn-gold { grid-area: book; }
   .hero-actions .btn-wa { grid-area: contact; }
@@ -1956,7 +1974,7 @@ input, select, textarea, input[type="search"], input[type="text"], input[type="u
   .hero-welcome { font-size: 0.88rem; margin-bottom: 10px; }
   .hero h1 { font-size: 1.96rem; margin-bottom: 16px; }
   .hero .lede { font-size: 1.06rem; line-height: 1.5; }
-  .hero-actions { margin-top: 20px; gap: 10px; }
+  .hero-actions { margin-top: auto; padding-top: 18px; gap: 10px; }
   .hero-actions .btn { padding: 11px 14px; font-size: 0.95rem; }
 }
 
@@ -2057,7 +2075,12 @@ html[data-theme="light"] h3,
 html[data-theme="light"] h4,
 html[data-theme="light"] .hero h1,
 html[data-theme="light"] .page-hero h1 { color: #0f172a; }
-html[data-theme="light"] .hero h1 em,
+html[data-theme="light"] .hero h1 em {
+  background: linear-gradient(90deg, #166534 0%, #15803d 74%, rgba(21, 128, 61, 0.62) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 html[data-theme="light"] .hero-welcome { color: #15803d; }
 html[data-theme="light"] .lede,
 html[data-theme="light"] .muted,

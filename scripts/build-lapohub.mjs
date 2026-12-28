@@ -75,7 +75,7 @@ ${websiteSchema}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/chatonet.css?v=68">
+<link rel="stylesheet" href="/assets/chatonet.css?v=70">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
