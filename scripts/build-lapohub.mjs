@@ -7,6 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://chatonet.com";
 const REG = "https://lipahub.com/register.php?ref=MartinKe";
 const WA = "https://wa.me/254119098794";
+const WA_CONTACT = `${WA}?text=${encodeURIComponent("Hello, Interested in ChatoNet")}`;
 const EMAIL = "helmarmartin98@gmail.com";
 
 function esc(value) {
@@ -59,12 +60,12 @@ function shell({ title, description, pathname, body, noindex = false }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE}/assets/og-chatonet.png?v=3">
-<meta property="og:image:alt" content="ChatoNet Connect. Chat. Explore Opportunities.">
+<meta property="og:image" content="${SITE}/assets/og-chatonet.png?v=4">
+<meta property="og:image:alt" content="ChatoNet - Connect. Chat. Explore Opportunities.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE}/assets/og-chatonet.png?v=3">
+<meta name="twitter:image" content="${SITE}/assets/og-chatonet.png?v=4">
 ${websiteSchema}
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -90,7 +91,7 @@ ${websiteSchema}
     <p class="menu-label">Activities</p>
     ${activities.map(([title, , href]) => `<a href="${href}"${current(pathname, href)}>${esc(title)}</a>`).join("")}
     <a class="btn btn-gold menu-join" href="${REG}" target="_blank" rel="noopener noreferrer">Join ChatoNet</a>
-    <a class="btn btn-wa menu-contact" href="${WA}" target="_blank" rel="noopener noreferrer">Contact Us</a>
+    <a class="btn btn-wa menu-contact" href="${WA_CONTACT}" target="_blank" rel="noopener noreferrer">Contact Us</a>
   </nav>
 </header>
 <main id="main">${body}</main>
@@ -263,8 +264,8 @@ const pages = [];
 
 pages.push({
   pathname: "/",
-  title: "ChatoNet Connect. Chat. Explore Opportunities.",
-  description: "ChatoNet Connect. Chat. Explore Opportunities.",
+  title: "ChatoNet - Connect. Chat. Explore Opportunities.",
+  description: "ChatoNet - Connect. Chat. Explore Opportunities.",
   body: `<section class="hero-band"><div class="wrap hero">
     <div class="hero-copy">
       <h1><span class="hero-welcome">Welcome to ChatoNet</span><span class="hero-type" data-hero-type><span class="sr-only">Connect. Chat. Discover opportunities.</span><span class="hero-type-sizer" aria-hidden="true">Connect. Chat. <em>Discover opportunities.</em></span><span class="hero-type-live" aria-hidden="true"></span></span></h1>
@@ -273,7 +274,7 @@ pages.push({
       <div class="hero-actions">
         <a class="btn btn-gold btn-pop start-chat-pop" href="${REG}" target="_blank" rel="noopener noreferrer">Book Chat</a>
         <a class="btn btn-live" href="/chat/">How chat works</a>
-        <a class="btn btn-wa" href="${WA}" target="_blank" rel="noopener noreferrer">Contact Us</a>
+        <a class="btn btn-wa" href="${WA_CONTACT}" target="_blank" rel="noopener noreferrer">Contact Us</a>
       </div>
     </div>
     <div class="hero-media"><picture><source media="(max-width: 700px)" srcset="/assets/hero/phones-phone.jpg?v=1"><img src="/assets/hero/phones.jpg?v=2" alt="People chatting on their phones" width="1600" height="582"></picture></div>
@@ -340,7 +341,7 @@ pages.push({
       <h2>Community</h2>
       <p class="muted">Contact buttons open WhatsApp at +254 119 098 794. Email is separate.</p>
       <div class="hero-actions">
-        <a class="btn" href="${WA}" target="_blank" rel="noopener noreferrer">Contact Us</a>
+        <a class="btn" href="${WA_CONTACT}" target="_blank" rel="noopener noreferrer">Contact Us</a>
         <a class="btn btn-ghost" href="${WA}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
         <a class="btn btn-ghost" href="mailto:${EMAIL}">Email Support</a>
       </div>
@@ -695,7 +696,7 @@ pages.push({
   description: "Contact ChatoNet on WhatsApp at +254 119 098 794 or by email at helmarmartin98@gmail.com.",
   body: `${pageHero("Support", "Contact", "Message ChatoNet on WhatsApp or write to the support email. The WhatsApp number is +254 119 098 794.")}
   <section class="wrap section grid-3">
-    <article class="panel"><h3>Contact Us</h3><p class="muted">Opens WhatsApp at +254 119 098 794.</p><p style="margin-top:10px"><a class="btn" href="${WA}" target="_blank" rel="noopener noreferrer">Contact Us</a></p></article>
+    <article class="panel"><h3>Contact Us</h3><p class="muted">Opens WhatsApp at +254 119 098 794.</p><p style="margin-top:10px"><a class="btn" href="${WA_CONTACT}" target="_blank" rel="noopener noreferrer">Contact Us</a></p></article>
     <article class="panel"><h3>WhatsApp</h3><p class="muted">The same number, ready for a direct chat.</p><p style="margin-top:10px"><a class="btn" href="${WA}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></p></article>
     <article class="panel"><h3>Email</h3><p class="muted">${EMAIL}</p><p style="margin-top:10px"><a class="btn btn-ghost" href="mailto:${EMAIL}">Email Support</a></p></article>
   </section>`
@@ -862,8 +863,8 @@ async function buildImages() {
     ctx.fillStyle = "#e0b15a";
     ctx.fillRect(548, 292, 104, 4);
     ctx.fillStyle = "#334155";
-    ctx.font = "600 28px 'ChatoNet Sans Bold', 'Segoe UI', sans-serif";
-    ctx.fillText("Connect. Chat. Explore Opportunities.", 600, 352);
+    ctx.font = "600 22px 'ChatoNet Sans Bold', 'Segoe UI', sans-serif";
+    ctx.fillText("ChatoNet - Connect. Chat. Explore Opportunities.", 600, 352);
     ctx.fillStyle = "#9f1239";
     ctx.font = "600 24px 'ChatoNet Sans', 'Segoe UI', sans-serif";
     ctx.fillText("chatonet.com", 600, 418);
