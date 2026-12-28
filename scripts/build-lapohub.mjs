@@ -74,7 +74,7 @@ ${websiteSchema}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/wemora.css?v=43">
+<link rel="stylesheet" href="/assets/wemora.css?v=53">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -97,44 +97,26 @@ ${websiteSchema}
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <strong>Wemora</strong>
-      <p class="fine">International communication, language exchange, digital learning, and interactive activities.</p>
-      <p class="fine">The welcome bonus is a promotion. It is added to your active account wallet and credited for active users immediately after activation.</p>
-      <p class="fine">Prize-wheel photograph by Kari, <a href="https://commons.wikimedia.org/wiki/File:Wheel_of_Fortune_Cyclone_Arcade_Game.jpg">CC BY 2.0</a>.</p>
-    </div>
-    <div>
       <strong>Explore</strong>
       <div class="link-list">
         <a href="/chat/">Chat with foreigners</a>
         <a href="/activities/">Activities</a>
         <a href="/bonus/">Welcome bonus</a>
-        <a href="/referrals/">Referral link</a>
-        <a href="/about/">About</a>
-        <a href="/terms/">Terms</a>
-        <a href="/privacy/">Privacy</a>
-      </div>
-    </div>
-    <div>
-      <strong>Support</strong>
-      <div class="link-list">
-        <a href="${WA}" target="_blank" rel="noopener noreferrer">Contact Us</a>
-        <a href="${WA}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-        <a href="mailto:${EMAIL}">Email Support</a>
       </div>
     </div>
   </div>
-  <div class="wrap fine" style="margin-top:18px">© 2026 Wemora · <a href="${SITE}/">wemora.com</a></div>
+  <div class="wrap fine" style="margin-top:18px">Copyright © 2026 Wemora. Designed with ❤️ by WEMORA. All rights reserved.</div>
 </footer>
-<script src="/assets/wemora.js?v=16" defer></script>
+<script src="/assets/wemora.js?v=21" defer></script>
 <script src="/pwa-install.js?v=6" defer></script>
 </body>
 </html>`;
 }
 
 const activities = [
-  ["Chat with foreigners", "Open a conversation with people in other countries.", "/chat/", "activity-chat.jpg", "Active"],
-  ["Spin and win", "Spin the wheel and collect an activity reward.", "/spin/", "activity-spin.jpg", "Active"],
-  ["Practice trivia", "Answer questions and keep your score.", "/trivia/", "activity-trivia.jpg", "Active"]
+  ["Chat with foreigners", "Open a conversation with people in other countries. You can use your phone or laptop.", "/chat/", "activity-chat.jpg", "Active"],
+  ["Spin and win", "Spin the wheel and collect an activity reward. Credits are added to your own account.", "/spin/", "activity-spin.jpg", "Active"],
+  ["Trivia challenges", "Answer questions and keep your score. The credits that you get on the trivia challenges are added to your account directly.", "/trivia/", "activity-trivia.jpg", "Active"]
 ];
 
 function startLink() {
@@ -148,7 +130,8 @@ function activityCards(featured) {
     const start = href === "/chat/"
       ? `<a class="btn btn-gold start-btn start-chat-pop" href="${REG}" target="_blank" rel="noopener noreferrer">Start Chat</a>`
       : startLink();
-    return `<article class="${cls}"><a class="card-link" href="${href}"><img class="card-photo${frame}" src="/assets/activities/${image}" alt=""><div class="icon-row"><span class="pill pill-live">Active</span></div><h3>${title}</h3><p class="muted">${text}</p><p class="meta" style="margin-top:auto">${label}</p></a>${start}</article>`;
+    const photoVer = image === "activity-spin.jpg" ? "3" : "2";
+    return `<article class="${cls}"><a class="card-link" href="${href}"><img class="card-photo${frame}" src="/assets/activities/${image}?v=${photoVer}" alt=""><div class="icon-row"><span class="pill pill-live">Active</span></div><h3>${title}</h3><p class="muted">${text}</p><p class="meta" style="margin-top:auto">${label}</p></a>${start}</article>`;
   }).join("");
 }
 
@@ -286,7 +269,7 @@ pages.push({
     <div class="hero-copy">
       <h1><span class="hero-welcome">Welcome to Wemora</span><span class="hero-type" data-hero-type><span class="sr-only">Connect. Chat. Discover opportunities.</span><span class="hero-type-sizer" aria-hidden="true">Connect. Chat. <em>Discover opportunities.</em></span><span class="hero-type-live" aria-hidden="true"></span></span></h1>
       <script>(function(){try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("type-ready");}catch(e){}})();</script>
-      <p class="lede">Wemora is a home for international conversations, language exchange, and digital learning, with earning opportunities along the way. Choose your country, send two free messages, then create your account to get started.</p>
+      <p class="lede">Wemora is a home of digital activities and earning opportunities. Choose your country, send two free messages, then create an account.</p>
       <div class="hero-actions">
         <a class="btn btn-gold btn-pop start-chat-pop" href="${REG}" target="_blank" rel="noopener noreferrer">Book Chat</a>
         <a class="btn btn-live" href="/chat/">How chat works</a>
@@ -338,11 +321,11 @@ pages.push({
       <div>
         <p class="kicker">Welcome bonus</p>
         <h2>A promotion</h2>
-        <p>Uganda: UGX 15,000. Other regions: USD 3. Added to your active account wallet and credited for active users immediately after activation.</p>
-        <p style="margin-top:12px"><a class="btn btn-blue btn-pop" href="/bonus/">Read eligibility</a></p>
+        <p>Kenya: KSH 300. Other regions: USD 3. Added to your active account wallet and credited for active users immediately after activation.</p>
+        <p style="margin-top:12px"><a class="btn btn-gold btn-pop" href="/bonus/">Read eligibility</a></p>
       </div>
-      <div><div class="amount">UGX 15,000</div><p>Added to active Uganda accounts immediately after activation.</p></div>
-      <div><div class="amount">USD 3</div><p>Added to active accounts in other regions immediately after activation.</p></div>
+      <div><div class="amount">KSH 300</div><p>Added to your Kenyan active accounts immediately after activation.</p></div>
+      <div><div class="amount">USD 3</div><p>Added to active accounts in other regions immediately after activation. Each country with its own currency.</p></div>
     </div>
   </section>
   <section class="wrap section">
@@ -452,7 +435,7 @@ pages.push({
 pages.push({
   pathname: "/activities/",
   title: "Activities — Wemora",
-  description: "Browse Wemora activities for chat with foreigners, spin and win, and practice trivia.",
+  description: "Browse Wemora activities for chat with foreigners, spin and win, and trivia challenges.",
   body: `${pageHero("Activities", "Choose an activity", "Chat is listed first. Each activity is open and ready to use.")}
   <section class="wrap section"><div class="card-grid">${activityCards(false)}</div>${activeCountries()}</section>`
 });
@@ -537,13 +520,14 @@ pages.push({
         <li>Results stay in your task history.</li>
         <li>Daily play is limited to five spins on this device.</li>
       </ul>
+      <p class="fine" style="margin-top:14px">Prize-wheel photograph by Jesse James, <a href="https://commons.wikimedia.org/wiki/File:Wheel_of_Fortune_Live_(52568339335).jpg">CC BY 2.0</a>.</p>
     </div>
   </section>`
 });
 
 pages.push({
   pathname: "/trivia/",
-  title: "Practice trivia — Wemora",
+  title: "Trivia challenges — Wemora",
   description: "Answer Wemora multiple-choice questions, see your score, and review practice categories. Rewards are not paid.",
   body: `${pageHero("Trivia", "Practice questions", "Choose a category, answer every question, and check your score. This quiz does not pay a reward.")}
   <section class="wrap section">
@@ -604,11 +588,11 @@ pages.push({
   pathname: "/bonus/",
   title: "Welcome bonus — Wemora",
   description: "The Wemora welcome bonus is a promotion added to your active account wallet and credited immediately after activation.",
-  body: `${pageHero("Promotion", "Welcome bonus", "This promotion is UGX 15,000 for Uganda and USD 3 for other regions. It is added to your active account wallet and credited for active users immediately after activation.")}
+  body: `${pageHero("Promotion", "Welcome bonus", "This promotion is KSH 300 for Kenya and USD 3 for other regions. Each country with its own currency. It is added to your active account wallet and credited for active users immediately after activation.")}
   <section class="wrap section grid-2">
     <article class="panel"><p class="kicker">Your promotion</p><h2 data-bonus-place>Other regions</h2><p class="stat" data-bonus-amount>USD 3</p><p data-bonus-status class="muted"></p>
       <form data-profile-form class="form-grid" style="margin-top:12px">
-        <label>Region for this display<select name="region"><option value="UG">Uganda</option><option value="OTHER">Other regions</option></select></label>
+        <label>Region for this display<select name="region"><option value="KE">Kenya</option><option value="OTHER">Other regions</option></select></label>
         <input type="hidden" name="displayName" value="">
         <button class="btn" type="submit">Update display</button>
         <p data-form-result class="muted" role="status"></p>
@@ -619,7 +603,7 @@ pages.push({
       <ul class="list">
         <li>Register through the official Wemora link and activate your account.</li>
         <li>One promotion per person.</li>
-        <li>Uganda: UGX 15,000. Other regions: USD 3.</li>
+        <li>Kenya: KSH 300. Other regions: USD 3. Each country with its own currency.</li>
         <li>The promotion is added to your active account wallet.</li>
         <li>Active users are credited immediately after activation.</li>
       </ul>
@@ -628,7 +612,7 @@ pages.push({
   </section>
   <section class="wrap section prose">
     <h2>Terms</h2>
-    <p>The welcome bonus is a promotion. It is added to your active account wallet. Active users are credited immediately after activation. Uganda is credited UGX 15,000. Other regions are credited USD 3.</p>
+    <p>The welcome bonus is a promotion. It is added to your active account wallet. Active users are credited immediately after activation. Kenya is credited KSH 300. Other regions are credited USD 3. Each country with its own currency.</p>
     <p>Duplicate accounts, misleading details, or a registration that does not use the official link fall outside this promotion.</p>
     <p>See also the <a href="/terms/">site terms</a> and your <a href="/dashboard/">dashboard status</a>.</p>
   </section>`
@@ -647,7 +631,7 @@ pages.push({
       <p class="stat" data-display-name>Not set on this device</p>
       <form data-profile-form class="form-grid">
         <label>Name on this device<input name="displayName" maxlength="40" type="text" autocomplete="nickname"></label>
-        <label>Bonus region<select name="region"><option value="UG">Uganda</option><option value="OTHER">Other regions</option></select></label>
+        <label>Bonus region<select name="region"><option value="KE">Kenya</option><option value="OTHER">Other regions</option></select></label>
         <button class="btn" type="submit">Save on this device</button>
         <p data-form-result class="muted" role="status"></p>
       </form>
@@ -699,7 +683,7 @@ pages.push({
   description: "Wemora is a digital platform for international communication, language exchange, digital learning, and interactive activities.",
   body: `${pageHero("About", "About Wemora", "Wemora brings conversation, language exchange, and online education into one place, with a design and structure of its own.")}
   <section class="wrap section prose">
-    <p>The most visible activity is chat with people in other countries. That chat remains on the registered account system. Spin and win and practice trivia also live on this website.</p>
+    <p>The most visible activity is chat with people in other countries. That chat remains on the registered account system. Spin and win and trivia challenges also live on this website.</p>
     <p>Every activity on the homepage is open. Chat still opens through your registered account. Spins and trivia scores stay with this browser.</p>
     <p>Support is available on WhatsApp at +254 119 098 794 and by email at ${EMAIL}.</p>
   </section>`
@@ -725,7 +709,7 @@ pages.push({
   <section class="wrap section prose">
     <p>Wemora provides a website for international communication, language exchange, digital learning, and interactive activities. Chat accounts are created at the official registration URL. This website is not a second chat server.</p>
     <p>You agree not to misuse the site or attempt to break into it. Activity rewards and trivia scores on this website stay in your browser. They are not cash withdrawals.</p>
-    <p>The welcome bonus is a promotion of UGX 15,000 for Uganda and USD 3 for other regions. It is added to your active account wallet and credited for active users immediately after activation.</p>
+    <p>The welcome bonus is a promotion of KSH 300 for Kenya and USD 3 for other regions. Each country with its own currency. It is added to your active account wallet and credited for active users immediately after activation.</p>
     <p>Spin results and trivia scores stored in your browser can be cleared by you or by the browser. They are not a credential.</p>
     <p>Questions: <a href="mailto:${EMAIL}">${EMAIL}</a> or <a href="${WA}">WhatsApp +254 119 098 794</a>.</p>
   </section>`
@@ -755,7 +739,7 @@ pages.push({
       <thead><tr><th>Area</th><th>Status</th><th>Notes</th></tr></thead>
       <tbody>
         <tr><td>Chat handoff</td><td>Partial</td><td>Registration link is live. Messages stay on the account platform.</td></tr>
-        <tr><td>Practice trivia</td><td>Partial</td><td>The quiz works. Rewards are not paid.</td></tr>
+        <tr><td>Trivia challenges</td><td>Partial</td><td>The quiz works. Rewards are not paid.</td></tr>
         <tr><td>Spin and win</td><td>Active</td><td>Open on this website. Results are saved in the browser.</td></tr>
         <tr><td>Welcome bonus</td><td>Promotion</td><td>Added to the active account wallet and credited for active users immediately after activation.</td></tr>
       </tbody>

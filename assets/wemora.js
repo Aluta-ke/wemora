@@ -230,29 +230,31 @@
   }
 
   function profile() {
-    return read(KEYS.profile, { displayName: "", region: guessRegion() });
+    var data = read(KEYS.profile, { displayName: "", region: guessRegion() });
+    if (data.region === "UG") data.region = "KE";
+    return data;
   }
 
   function guessRegion() {
     try {
       var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      if (tz === "Africa/Kampala") return "UG";
+      if (tz === "Africa/Nairobi") return "KE";
     } catch (e) {}
     return "OTHER";
   }
 
   function bonusCopy(region) {
-    if (region === "UG") {
+    if (region === "KE" || region === "UG") {
       return {
-        place: "Uganda",
-        amount: "UGX 15,000",
-        status: "Promotion. Added to your active account wallet and credited immediately after activation."
+        place: "Kenya",
+        amount: "KSH 300",
+        status: "Promotion. Added to your Kenyan active accounts immediately after activation."
       };
     }
     return {
       place: "Other regions",
       amount: "USD 3",
-      status: "Promotion. Added to your active account wallet and credited immediately after activation."
+      status: "Promotion. Added to active accounts in other regions immediately after activation. Each country with its own currency."
     };
   }
 
@@ -411,7 +413,7 @@
       event.preventDefault();
       write(KEYS.profile, {
         displayName: (form.displayName.value || "").trim().slice(0, 40),
-        region: form.region.value === "UG" ? "UG" : "OTHER"
+        region: form.region.value === "KE" ? "KE" : "OTHER"
       });
       var slot = form.querySelector("[data-form-result]");
       if (slot) slot.textContent = "Saved. This promotion is added to your active account wallet and credited for active users immediately after activation.";
@@ -879,81 +881,187 @@
   initChatGate();
 
   function initActivityFeed() {
+    var africa = [
+      ["ke", "Kenya", ["Amina", "Otieno", "Wanjiku", "Njeri", "Baraka", "Akinyi"]],
+      ["ug", "Uganda", ["Nakato", "Kato", "Namazzi", "Okello", "Akello", "Ssemanda"]],
+      ["tz", "Tanzania", ["Neema", "Joseph", "Halima", "Jabari", "Rehema", "Juma"]],
+      ["rw", "Rwanda", ["Claudine", "Eric", "Keza", "Mugisha", "Uwase", "Habimana"]],
+      ["bi", "Burundi", ["Aline", "Jean", "Diane", "Claude", "Iradukunda"]],
+      ["ss", "South Sudan", ["Nyabol", "Deng", "Ayen", "Garang", "Achol"]],
+      ["so", "Somalia", ["Hodan", "Ahmed", "Fadumo", "Abdi", "Sagal"]],
+      ["cd", "DR Congo", ["Grace", "Patrick", "Divine", "Josue", "Merveille"]],
+      ["et", "Ethiopia", ["Meron", "Abel", "Hanna", "Dawit", "Selamawit"]],
+      ["er", "Eritrea", ["Selam", "Rahel", "Yonatan", "Senait", "Filmon"]],
+      ["dj", "Djibouti", ["Ayan", "Hassan", "Nasra", "Omar", "Ifrah"]],
+      ["zm", "Zambia", ["Mwansa", "Chipo", "Mutale", "Bwalya", "Thandiwe"]],
+      ["bw", "Botswana", ["Neo", "Kagiso", "Boitumelo", "Tshepo", "Lesego"]],
+      ["ng", "Nigeria", ["Chioma", "Tunde", "Chinedu", "Tayo", "Ngozi", "Emeka"]],
+      ["gh", "Ghana", ["Ama", "Kwame", "Efua", "Kofi", "Adwoa", "Yaw"]],
+      ["cm", "Cameroon", ["Marie", "Paul", "Brigitte", "Serge", "Nadine"]],
+      ["za", "South Africa", ["Thabo", "Lerato", "Sipho", "Naledi", "Ayanda"]],
+      ["sn", "Senegal", ["Awa", "Moussa", "Fatou", "Ibrahima", "Khady"]],
+      ["ci", "Ivory Coast", ["Aya", "Kouame", "Affoue", "Yao", "Akissi"]],
+      ["ml", "Mali", ["Aminata", "Mamadou", "Fatoumata", "Sekou", "Oumou"]],
+      ["ma", "Morocco", ["Salma", "Youssef", "Imane", "Hamza", "Nadia"]],
+      ["eg", "Egypt", ["Nour", "Mostafa", "Mariam", "Tarek", "Farida"]],
+      ["mz", "Mozambique", ["Lucia", "Armando", "Celia", "Nelson", "Ivone"]],
+      ["mw", "Malawi", ["Chimwemwe", "Tamanda", "Kondwani", "Mphatso", "Chisomo"]],
+      ["zw", "Zimbabwe", ["Tariro", "Tendai", "Rudo", "Farai", "Nyasha"]],
+      ["ao", "Angola", ["Esperanca", "Mateus", "Domingas", "Helder", "Teresa"]],
+      ["na", "Namibia", ["Ndeshi", "Johannes", "Selma", "Petrus", "Hilma"]],
+      ["mg", "Madagascar", ["Hanta", "Rindra", "Voahangy", "Tojo", "Mialy"]],
+      ["tg", "Togo", ["Afi", "Kodjo", "Akosua", "Komlan", "Essi"]],
+      ["bj", "Benin", ["Rachelle", "Codjo", "Sika", "Romaric", "Fifame"]],
+      ["bf", "Burkina Faso", ["Rokia", "Issa", "Aicha", "Boukary", "Salimata"]],
+      ["ne", "Niger", ["Hadiza", "Souley", "Aissa", "Idrissa", "Fati"]],
+      ["gn", "Guinea", ["Mariama", "Alpha", "Kadiatou", "Ousmane", "Hawa"]],
+      ["sl", "Sierra Leone", ["Adama", "Ibrahim", "Isata", "Mohamed", "Mabinty"]],
+      ["lr", "Liberia", ["Patience", "Emmanuel", "Korto", "Prince", "Massa"]],
+      ["gm", "Gambia", ["Jainaba", "Lamin", "Binta", "Bakary", "Isatou"]],
+      ["ga", "Gabon", ["Nadège", "Steeve", "Prisca", "Boris", "Mireille"]],
+      ["cg", "Congo", ["Chancelvie", "Gildas", "Ornella", "Brice", "Grâce"]],
+      ["sd", "Sudan", ["Amani", "Tarig", "Rania", "Khalid", "Samia"]],
+      ["tn", "Tunisia", ["Amira", "Yassine", "Ines", "Mehdi", "Sarra"]],
+      ["dz", "Algeria", ["Yasmine", "Karim", "Lina", "Sofiane", "Samira"]],
+      ["mu", "Mauritius", ["Priya", "Kevin", "Anisha", "Raj", "Leela"]]
+    ];
+    var outside = [
+      ["us", "United States", ["Hannah", "Michael", "Rachel", "Ethan"]],
+      ["gb", "United Kingdom", ["Oliver", "Charlotte", "Ruby", "Harry"]],
+      ["de", "Germany", ["Lena", "Felix", "Lukas", "Petra"]],
+      ["fr", "France", ["Camille", "Louis", "Sophie", "Antoine"]],
+      ["nl", "Netherlands", ["Sanne", "Daan", "Eva", "Bram"]],
+      ["no", "Norway", ["Freja", "Henrik", "Nora", "Magnus"]],
+      ["ca", "Canada", ["Megan", "Nathan", "Hana", "Lauren"]],
+      ["au", "Australia", ["Chloe", "Jack", "Mia"]],
+      ["it", "Italy", ["Luca", "Elena", "Paolo", "Mateo"]],
+      ["se", "Sweden", ["Maja", "Erik", "Linnea"]],
+      ["in", "India", ["Anika", "Rohan", "Meera", "Arjun"]],
+      ["br", "Brazil", ["Rafael", "Camila", "Lucas", "Larissa"]],
+      ["es", "Spain", ["Marta", "Javier", "Carmen"]],
+      ["pt", "Portugal", ["Catarina", "Tiago", "Mariana"]],
+      ["ie", "Ireland", ["Aoife", "Cian", "Niamh"]],
+      ["pl", "Poland", ["Zofia", "Piotr", "Ania"]],
+      ["jp", "Japan", ["Yuki", "Haruto", "Aiko"]],
+      ["mx", "Mexico", ["Sofia", "Diego", "Valeria"]],
+      ["ph", "Philippines", ["Maria", "Jose", "Angela"]],
+      ["ae", "United Arab Emirates", ["Layla", "Rashid", "Noor"]],
+      ["tr", "Turkey", ["Elif", "Emre", "Zeynep"]],
+      ["id", "Indonesia", ["Siti", "Budi", "Dewi"]],
+      ["pk", "Pakistan", ["Ayesha", "Bilal", "Fatima"]],
+      ["ar", "Argentina", ["Florencia", "Tomas", "Julieta"]],
+      ["co", "Colombia", ["Valentina", "Santiago", "Daniela"]],
+      ["nz", "New Zealand", ["Aroha", "James", "Isla"]],
+      ["be", "Belgium", ["Emma", "Arthur", "Julie"]],
+      ["ch", "Switzerland", ["Lara", "Noah", "Nina"]],
+      ["dk", "Denmark", ["Sofie", "Mikkel", "Ida"]],
+      ["fi", "Finland", ["Aino", "Elias", "Helmi"]],
+      ["gr", "Greece", ["Eleni", "Nikos", "Dimitra"]],
+      ["kr", "South Korea", ["Minji", "Joon", "Soo"]],
+      ["th", "Thailand", ["Nok", "Anan", "Pim"]],
+      ["vn", "Vietnam", ["Linh", "Minh", "Anh"]]
+    ];
+    var actions = [
+      "just activated",
+      "just joined Wemora",
+      "just withdrawn",
+      "just created an account"
+    ];
+    var people = [];
     var box = null;
-    var events = [];
-    var cursor = 0;
+    var flagEl = null;
+    var textEl = null;
+    var deck = [];
+    var recentNames = [];
+    var lastFlag = "";
+    var lastAction = "";
     var timer = 0;
     var reduced = false;
     try { reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { reduced = false; }
 
-    function clearBox() {
-      if (box && box.parentNode) box.parentNode.removeChild(box);
-      box = null;
+    function addPeople(rows) {
+      var r;
+      var n;
+      for (r = 0; r < rows.length; r++) {
+        for (n = 0; n < rows[r][2].length; n++) {
+          people.push({ flag: rows[r][0], place: rows[r][1], name: rows[r][2][n] });
+        }
+      }
+    }
+    addPeople(africa);
+    addPeople(outside);
+
+    function pick(list) {
+      return list[Math.floor(Math.random() * list.length)];
     }
 
-    function showNext() {
-      if (!events.length) {
-        clearBox();
-        return;
+    function refill() {
+      deck = shuffleCopy(people);
+      if (deck.length > 1 && recentNames.indexOf(deck[0].name) !== -1) deck.push(deck.shift());
+    }
+
+    function takePerson() {
+      var i;
+      var person;
+      if (!deck.length) refill();
+      for (i = 0; i < deck.length; i++) {
+        person = deck[i];
+        if (person.flag !== lastFlag && recentNames.indexOf(person.name) === -1) {
+          deck.splice(i, 1);
+          return person;
+        }
       }
-      var item = events[cursor % events.length];
-      cursor += 1;
-      clearBox();
+      person = deck.shift();
+      return person;
+    }
+
+    function nextNotice() {
+      var person = takePerson();
+      var action = pick(actions);
+      if (action === lastAction) action = pick(actions);
+      lastFlag = person.flag;
+      lastAction = action;
+      recentNames.push(person.name);
+      if (recentNames.length > 40) recentNames.shift();
+      return {
+        flag: person.flag,
+        text: person.name + " from " + person.place + " " + action
+      };
+    }
+
+    function ensureBox() {
+      if (box) return;
       box = document.createElement("aside");
-      box.className = "activity-toast is-in";
+      box.className = "activity-toast";
       box.setAttribute("role", "status");
       box.setAttribute("aria-live", "polite");
-      var mark = document.createElement("i");
-      mark.setAttribute("aria-hidden", "true");
-      var text = document.createElement("p");
-      text.textContent = item.text;
-      box.appendChild(mark);
-      box.appendChild(text);
+      box.setAttribute("aria-atomic", "true");
+      flagEl = document.createElement("img");
+      flagEl.alt = "";
+      flagEl.width = 22;
+      flagEl.height = 16;
+      textEl = document.createElement("p");
+      box.appendChild(flagEl);
+      box.appendChild(textEl);
       document.body.appendChild(box);
-      var visibleFor = 5000;
-      var gap = events.length > 1 ? 4000 + Math.floor(Math.random() * 5000) : 20000 + Math.floor(Math.random() * 20000);
-      timer = window.setTimeout(function () {
-        if (!box) return;
-        if (reduced) {
-          clearBox();
-          timer = window.setTimeout(showNext, gap);
-          return;
-        }
-        box.classList.remove("is-in");
-        box.classList.add("is-out");
-        timer = window.setTimeout(function () {
-          clearBox();
-          timer = window.setTimeout(showNext, gap);
-        }, 350);
-      }, visibleFor);
     }
 
-    fetch("/api/activity", { cache: "no-store", credentials: "same-origin" }).then(function (res) {
-      if (!res.ok) return null;
-      return res.json();
-    }).then(function (data) {
-      var list = data && Array.isArray(data.events) ? data.events : [];
-      var seen = {};
-      events = [];
-      for (var i = 0; i < list.length; i++) {
-        var item = list[i] || {};
-        var id = String(item.id || "");
-        var text = String(item.text || "");
-        if (!/^[A-Za-z0-9_-]{8,80}$/.test(id) || seen[id] || !text || text.length > 140) continue;
-        seen[id] = true;
-        events.push({ id: id, text: text });
+    function paint() {
+      var item = nextNotice();
+      ensureBox();
+      flagEl.src = "/assets/flags/" + item.flag + ".svg";
+      textEl.textContent = item.text;
+      box.classList.remove("is-out");
+      if (!reduced) {
+        box.classList.remove("is-in");
+        void box.offsetWidth;
+        box.classList.add("is-in");
       }
-      if (events.length > 1) {
-        for (var j = events.length - 1; j > 0; j--) {
-          var swap = Math.floor(Math.random() * (j + 1));
-          var hold = events[j];
-          events[j] = events[swap];
-          events[swap] = hold;
-        }
-      }
-      if (events.length) showNext();
-    }).catch(function () {});
-    window.addEventListener("pagehide", function () { window.clearTimeout(timer); });
+    }
+
+    paint();
+    timer = window.setInterval(paint, 2000);
+    window.addEventListener("pagehide", function () { window.clearInterval(timer); });
   }
 
   function initLiveChat() {
@@ -1007,12 +1115,12 @@
       { country: "KE", kind: "register", text: "Amina from Kenya registers an account." },
       { country: "TZ", kind: "chat", text: "Neema from Tanzania opens a Swahili chat." },
       { country: "NG", kind: "chat", text: "Tunde from Nigeria says hello in English." },
-      { country: "GH", kind: "activity", text: "Kwame from Ghana tries practice trivia." },
+      { country: "GH", kind: "activity", text: "Kwame from Ghana tries trivia challenges." },
       { country: "DE", kind: "chat", text: "Lena from Germany practises Kinyarwanda." },
       { country: "GB", kind: "activity", text: "Oliver from the UK tries spin and win." },
       { country: "RW", kind: "chat", text: "Claudine from Rwanda shares a Kinyarwanda greeting." },
       { country: "FR", kind: "register", text: "Camille from France registers an account." },
-      { country: "UG", kind: "bonus", text: "Nakato from Uganda may qualify for UGX 15,000." },
+      { country: "KE", kind: "bonus", text: "Amina from Kenya may qualify for KSH 300." },
       { country: "NG", kind: "join", text: "Chioma from Nigeria joins Wemora." },
       { country: "US", kind: "chat", text: "Hannah from the United States opens a chat." }
     ];
