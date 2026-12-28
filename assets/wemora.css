@@ -1755,6 +1755,25 @@ input, select, textarea, input[type="search"], input[type="text"], input[type="u
 .bonus-band .btn-gold:hover { background: #ecc57a; color: #1a1408; }
 .site-footer { color: #f1f5f9; }
 .v-modal-card { background: #1e293b; color: #f1f5f9; }
+.v-modal-card.v-modal-card-account {
+  background: #fff;
+  color: #0f172a;
+}
+.v-modal-card-account h2,
+.v-modal-card-account p,
+.v-modal-card-account .lede,
+.v-modal-card-account .v-benefits {
+  color: #0f172a;
+}
+.v-modal-card-account .btn-ghost {
+  background: transparent;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.2);
+}
+.v-modal-card-account .btn-ghost:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
 .lgc-join:hover { background: #ecc57a; color: #1a1408; }
 .lgc-tick-register, .lgc-tick-chat, .lgc-tick-bonus { color: #f1f5f9; }
 .lgc-tick-activity { color: #a5b4fc; }
@@ -2162,6 +2181,10 @@ html[data-theme="light"] .v-modal-card {
   background: #fff;
   color: #0f172a;
   border-color: rgba(15, 23, 42, 0.1);
+}
+html[data-theme="light"] .v-modal-card.v-modal-card-account {
+  background: #fff;
+  color: #0f172a;
 }
 html[data-theme="light"] .activity-toast p { color: #0f172a; }
 html[data-theme="light"] .progress { background: rgba(15, 23, 42, 0.1); }

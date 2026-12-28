@@ -1896,7 +1896,7 @@
     regModal.className = "v-modal";
     regModal.hidden = true;
     var panel = document.createElement("div");
-    panel.className = "v-modal-card";
+    panel.className = "v-modal-card v-modal-card-account";
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-modal", "true");
     panel.setAttribute("aria-labelledby", "reg-title");
@@ -2311,6 +2311,7 @@
     var regCard = document.createElement("div");
     regCard.innerHTML = '<h2 id="reg-title">Enjoying your conversation? 😊</h2><p class="lede">You\'ve used your 2 free messages!</p><p>Create your free account to continue chatting with people worldwide, connect with new friends and access earning opportunities.</p><ul class="v-benefits"><li>Continue chatting according to your account access.</li><li>Connect with people around the world.</li><li>Teach foreigners Swahili, Luganda and other local languages.</li><li>Access available earning opportunities.</li><li>Create an account to access eligible payment and withdrawal features.</li></ul><div class="v-modal-actions"><a class="btn btn-gold" href="' + REG + '" target="_blank" rel="noopener noreferrer">Create an Account</a><button class="btn btn-ghost" type="button" data-maybe-later>Maybe Later</button></div>';
     var regModal = dialog(regCard);
+    regModal.querySelector("[role=dialog]").classList.add("v-modal-card-account");
     regModal.querySelector("[role=dialog]").setAttribute("aria-labelledby", "reg-title");
     regCard.querySelector("[data-maybe-later]").addEventListener("click", function () { regModal.hidden = true; });
 
