@@ -1,7 +1,7 @@
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createCanvas } from "@napi-rs/canvas";
+import { createCanvas, GlobalFonts, loadImage } from "@napi-rs/canvas";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://chatonet.com";
@@ -59,12 +59,12 @@ function shell({ title, description, pathname, body, noindex = false }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE}/assets/og-chatonet.png">
-<meta property="og:image:alt" content="ChatoNet — international communication and digital learning">
+<meta property="og:image" content="${SITE}/assets/og-chatonet.png?v=3">
+<meta property="og:image:alt" content="ChatoNet Connect. Chat. Explore Opportunities.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${SITE}/assets/og-chatonet.png">
+<meta name="twitter:image" content="${SITE}/assets/og-chatonet.png?v=3">
 ${websiteSchema}
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -263,8 +263,8 @@ const pages = [];
 
 pages.push({
   pathname: "/",
-  title: "ChatoNet – International Chat, Language Exchange & Digital Learning.",
-  description: "ChatoNet is the official website for international chat, language exchange, digital learning, and earning opportunities. Connect with people in other countries and get started.",
+  title: "ChatoNet Connect. Chat. Explore Opportunities.",
+  description: "ChatoNet Connect. Chat. Explore Opportunities.",
   body: `<section class="hero-band"><div class="wrap hero">
     <div class="hero-copy">
       <h1><span class="hero-welcome">Welcome to ChatoNet</span><span class="hero-type" data-hero-type><span class="sr-only">Connect. Chat. Discover opportunities.</span><span class="hero-type-sizer" aria-hidden="true">Connect. Chat. <em>Discover opportunities.</em></span><span class="hero-type-live" aria-hidden="true"></span></span></h1>
@@ -792,19 +792,82 @@ function scene(ctx, w, h, a, b) {
   ctx.fill();
 }
 
+function registerShareFonts() {
+  const fonts = [
+    ["C:\\Windows\\Fonts\\georgiab.ttf", "ChatoNet Serif"],
+    ["C:\\Windows\\Fonts\\segoeui.ttf", "ChatoNet Sans"],
+    ["C:\\Windows\\Fonts\\segoeuib.ttf", "ChatoNet Sans Bold"]
+  ];
+  for (const [file, name] of fonts) {
+    try { GlobalFonts.registerFromPath(file, name); } catch {}
+  }
+}
+
+function drawCover(ctx, image, w, h, focusY = 0.42) {
+  const scale = Math.max(w / image.width, h / image.height);
+  const dw = image.width * scale;
+  const dh = image.height * scale;
+  const dx = (w - dw) / 2;
+  const dy = (h - dh) * focusY;
+  ctx.drawImage(image, dx, dy, dw, dh);
+}
+
+function drawShareLogo(ctx, x, y, size) {
+  ctx.fillStyle = "#d23b3b";
+  roundRect(ctx, x, y, size, size, size * 0.28);
+  ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(x + size * 0.5, y + size * 0.32, size * 0.08, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = size * 0.07;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(x + size * 0.25, y + size * 0.64);
+  ctx.quadraticCurveTo(x + size * 0.5, y + size * 0.4, x + size * 0.75, y + size * 0.64);
+  ctx.stroke();
+}
+
 async function buildImages() {
+  registerShareFonts();
+  const photo = await loadImage(path.join(root, "assets/hero/phones.jpg"));
   await writePng("assets/og-chatonet.png", canvasOf(1200, 630, (ctx, w, h) => {
-    scene(ctx, w, h, "#0f172a", "#4338ca");
-    ctx.fillStyle = "#f4efe4";
-    ctx.fillRect(80, 150, 84, 12);
-    ctx.fillStyle = "#fffdf8";
-    ctx.font = "680 78px sans-serif";
-    ctx.fillText("ChatoNet", 80, 280);
-    ctx.font = "36px sans-serif";
-    ctx.fillStyle = "#f4efe4";
-    ctx.fillText("International conversation and digital learning", 80, 360);
-    ctx.fillStyle = "#f0c9a0";
-    ctx.fillText("chatonet.com", 80, 430);
+    drawCover(ctx, photo, w, h, 0.38);
+    const wash = ctx.createLinearGradient(0, 0, w, h);
+    wash.addColorStop(0, "rgba(28, 10, 18, 0.58)");
+    wash.addColorStop(0.48, "rgba(76, 5, 25, 0.42)");
+    wash.addColorStop(1, "rgba(67, 56, 202, 0.5)");
+    ctx.fillStyle = wash;
+    ctx.fillRect(0, 0, w, h);
+    const vignette = ctx.createRadialGradient(w / 2, h / 2, 120, w / 2, h / 2, 620);
+    vignette.addColorStop(0, "rgba(15, 23, 42, 0.08)");
+    vignette.addColorStop(1, "rgba(15, 23, 42, 0.46)");
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = "rgba(255, 253, 248, 0.94)";
+    roundRect(ctx, 318, 78, 564, 474, 28);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(224, 177, 90, 0.7)";
+    ctx.lineWidth = 2;
+    roundRect(ctx, 318, 78, 564, 474, 28);
+    ctx.stroke();
+
+    drawShareLogo(ctx, 556, 112, 88);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "700 64px 'ChatoNet Serif', Georgia, serif";
+    ctx.fillText("ChatoNet", 600, 268);
+    ctx.fillStyle = "#e0b15a";
+    ctx.fillRect(548, 292, 104, 4);
+    ctx.fillStyle = "#334155";
+    ctx.font = "600 28px 'ChatoNet Sans Bold', 'Segoe UI', sans-serif";
+    ctx.fillText("Connect. Chat. Explore Opportunities.", 600, 352);
+    ctx.fillStyle = "#9f1239";
+    ctx.font = "600 24px 'ChatoNet Sans', 'Segoe UI', sans-serif";
+    ctx.fillText("chatonet.com", 600, 418);
+    ctx.textAlign = "left";
   }));
 
   const icon = (size) => canvasOf(size, size, (ctx, w, h) => {
